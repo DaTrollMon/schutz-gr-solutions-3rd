@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timelike Never Meets Null</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: a calm, precise companion page to Schutz 2.18(b)
+   IDEA the dark spacetime plates already used in this project, made live
+   PICTURE a rotatable (t, x, y) light cone with T, its orthogonal plane T·X = 0, and a null vector sweeping the cone
+   COLOUR night ground #0d0f14; teal cone, violet plane, green T, gold N, rose for the forbidden zero
+   TYPE EB Garamond for words, JetBrains Mono for numbers
+   LAYOUT laptop: picture left (60%), readout + T·N chart right; phone: title, picture, controls, chart */
+:root{color-scheme:dark;--bg:#0d0f14;--panel:#12151c;--line:#232838;--ink:#e8e2d5;--soft:#c8bfaf;--muted:#a09880;--teal:#7eb8c9;--amber:#f4a261;--green:#a8d8a8;--gold:#f9d56e;--violet:#b39ddb;--rose:#ef8fa0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--soft);max-width:68ch;margin:0;font-size:18px}
+.lede i,.prose i{color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:stretch}
+.fig{position:relative;min-height:520px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.fig canvas:active{cursor:grabbing}
+.hint{position:absolute;left:14px;bottom:10px;font-size:14px;color:var(--muted);pointer-events:none}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.big{font:600 clamp(30px,4vw,42px)/1.1 "JetBrains Mono",monospace;color:var(--gold);white-space:nowrap}
+.sum{font:14px/1.6 "JetBrains Mono",monospace;color:var(--soft);overflow-wrap:anywhere;margin-top:6px}
+.gap{margin-top:8px;font-size:16px;color:var(--soft)}
+.gap b{color:var(--rose);font-weight:600;font-family:"JetBrains Mono",monospace;font-size:15px}
+.ctl{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;align-items:center;gap:10px;margin:4px 0}
+.ctl label{color:var(--soft);font-size:16px}
+.ctl output{font:14px "JetBrains Mono",monospace;text-align:right;color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;margin-top:-8px;background:var(--c,var(--teal));border:2px solid var(--bg)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--c,var(--teal));border:2px solid var(--bg)}
+input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button{font:16px "EB Garamond",Georgia,serif;color:var(--ink);background:#1a1e28;border:1px solid #333a4d;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.chart{position:relative;height:190px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart text{font:13px "JetBrains Mono",monospace;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cap{font-size:15px;color:var(--muted);margin:0 0 4px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:6px}
+.why h2{font-size:22px;font-weight:600;line-height:1.2;margin:0 0 6px}
+.why p{margin:0 0 8px;color:var(--soft)}
+.m{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--ink);white-space:nowrap}
+.eq{display:block;font:14px/1.7 "JetBrains Mono",monospace;color:var(--ink);background:#0f1218;border-left:2px solid var(--violet);padding:6px 10px;margin:6px 0 8px;overflow-x:auto;white-space:nowrap}
+.note{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;color:var(--soft);max-width:80ch}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.fig{min-height:430px}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fig{min-height:360px}.ctl{grid-template-columns:6.2em minmax(0,1fr) 3.8em}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>A timelike vector is never orthogonal to a null vector</h1>
+  <p class="lede">Schutz, Exercise 2.18(b). The violet plane holds every vector orthogonal to the timelike vector <i>T</i>. It is tilted less than 45°, so it stays outside the light cone and touches it only at the origin. A null vector <i>N</i> lives on the cone, so it can never lie in that plane: <i>T</i>·<i>N</i> stays strictly below zero as <i>N</i> sweeps all the way round.</p>
+
+  <div class="main">
+    <div class="fig" id="fig"><canvas id="cv" aria-label="Rotatable 3D spacetime diagram in t, x, y showing the light cone, the timelike vector T, its orthogonal plane, and a null vector N"></canvas><div class="hint">Drag to rotate</div></div>
+    <div class="side">
+      <div class="card">
+        <div class="cap">Scalar product, with <i>T</i> = (1, v<sub>x</sub>, v<sub>y</sub>) and <i>N</i> = (1, cos φ, sin φ)</div>
+        <div class="big" id="dot">−0.00</div>
+        <div class="sum" id="sum"></div>
+        <div class="gap">Closest it ever gets to zero: <b id="gapv"></b>, which is −(1 − |v|).</div>
+      </div>
+      <div class="card">
+        <div class="ctl" style="--c:var(--green)"><label for="sp">Speed |v| of T</label><input id="sp" type="range" min="0" max="0.99" step="0.01" value="0.6"><output id="spo"></output></div>
+        <div class="ctl" style="--c:var(--green)"><label for="dir">Direction of v</label><input id="dir" type="range" min="0" max="360" step="1" value="30"><output id="diro"></output></div>
+        <div class="ctl" style="--c:var(--gold)"><label for="ph">Null angle φ</label><input id="ph" type="range" min="0" max="360" step="1" value="80"><output id="pho"></output></div>
+        <div class="btns">
+          <button id="play" type="button" aria-pressed="true">Sweep N round the cone</button>
+          <button id="rest" type="button">Boost to T's rest frame</button>
+          <button id="edge" type="button">Push |v| toward 1</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cap"><i>T</i>·<i>N</i> for every null direction φ. The rose line is the zero it would need to reach.</div>
+        <div class="chart"><svg id="ch" role="img" aria-label="T dot N as a function of the null direction angle"></svg></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="why">
+    <div>
+      <h2>The plane stays outside the cone</h2>
+      <p>Take <span class="m">T = (1, v)</span> with <span class="m">|v| &lt; 1</span> (any timelike vector, rescaled; length doesn't affect orthogonality). Bold letters are spatial parts. A vector <span class="m">X = (X⁰, <b>X</b>)</span> is orthogonal to it when</p>
+      <span class="eq">−X⁰ + v·<b>X</b> = 0 &nbsp;⇒&nbsp; X⁰ = v·<b>X</b></span>
+      <p>So on the plane <span class="m">|X⁰| ≤ |v||<b>X</b>| &lt; |<b>X</b>|</span> for every <span class="m">X ≠ 0</span>. Every such vector is spacelike, and the plane is <i>T</i>'s surface of simultaneity. Null vectors need <span class="m">|X⁰| = |<b>X</b>|</span>, which the plane never allows. The vertical rose tick in the picture is that gap, <span class="m">(1 − |v|)R</span> at radius <span class="m">R</span>.</p>
+    </div>
+    <div>
+      <h2>Algebra: a strict Cauchy–Schwarz</h2>
+      <p>Write <span class="m">T = (T⁰, <b>T</b>)</span> with <span class="m">|<b>T</b>| &lt; |T⁰|</span>, and <span class="m">N = (N⁰, <b>N</b>)</span> null and nonzero, so <span class="m">|N⁰| = |<b>N</b>| &gt; 0</span>. Then</p>
+      <span class="eq">|<b>T</b>·<b>N</b>| ≤ |<b>T</b>||<b>N</b>| &lt; |T⁰||N⁰|</span>
+      <p>The spatial part of <span class="m">T·N = −T⁰N⁰ + <b>T</b>·<b>N</b></span> is too small to cancel the time part, so <span class="m">T·N ≠ 0</span>. Its sign tells you whether <i>N</i> points to the same time direction as <i>T</i> (negative) or the opposite one (positive). The chart is this bound: the curve <span class="m">−1 + |v|cos(φ − θ)</span> peaks at <span class="m">−(1 − |v|)</span>.</p>
+    </div>
+    <div>
+      <h2>Rest frame: one line</h2>
+      <p>By Exercise 2.17(b) there is a frame where <span class="m">T → (T⁰, 0, 0, 0)</span>. Press <i>Boost to T's rest frame</i>: the plane flattens to <span class="m">t = 0</span>. There</p>
+      <span class="eq">T·N = −T⁰N⁰</span>
+      <p><span class="m">T⁰ ≠ 0</span>, and <span class="m">N⁰ ≠ 0</span> because a null vector with <span class="m">N⁰ = 0</span> would have <span class="m">|<b>N</b>| = 0</span>, making it the zero vector. The scalar product is frame-invariant (Eq. 2.26 ff.), so it is nonzero in every frame. ∎</p>
+    </div>
+  </div>
+  <p class="note"><b>What the edge case shows.</b> Push |v| toward 1 and the gap closes: the plane tilts up to 45° and becomes tangent to the cone along one generator. In the limit <i>T</i> is itself null and is orthogonal to itself. That's why the result needs <i>T</i> to be strictly timelike. Spacelike vectors can be orthogonal to null ones, e.g. <span class="m">(0, 0, 1, 0) · (1, 1, 0, 0) = 0</span>, and two null vectors are orthogonal only when they are parallel.</p>
+</div></section>
+
+<script>
+{
+const C={grid:'#1e2230',axis:'#4a5568',teal:'#7eb8c9',amber:'#f4a261',green:'#a8d8a8',gold:'#f9d56e',violet:'#b39ddb',rose:'#ef8fa0',ink:'#e8e2d5',muted:'#a09880'};
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d'),fig=$('fig'),ch=$('ch');
+const sp=$('sp'),dir=$('dir'),ph=$('ph');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st={az:-0.75,el:0.38,playing:!reduce,anim:null};
+const R=1.25;
+const f2=x=>(x<0?'−':'')+Math.abs(x).toFixed(2);
+const vel=()=>{const s=+sp.value,d=+dir.value*Math.PI/180;return[s*Math.cos(d),s*Math.sin(d),s];};
+
+function proj(t,x,y,W,H){
+  const ca=Math.cos(st.az),sa=Math.sin(st.az),ce=Math.cos(st.el),se=Math.sin(st.el);
+  const X=x*ca-y*sa,D=x*sa+y*ca,Y=t*ce+D*se;
+  const s=Math.min(W/(2*R+0.8),H/(2*R*(ce+Math.abs(se))+0.7));
+  return[W/2+s*X,H/2-s*Y];
+}
+function path(pts,W,H,close){ctx.beginPath();pts.forEach((p,i)=>{const q=proj(p[0],p[1],p[2],W,H);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});if(close)ctx.closePath();}
+function seg(a,b,W,H,col,w,dash){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash||[]);path([a,b],W,H);ctx.stroke();ctx.setLineDash([]);}
+function arrow(v,W,H,col,lab,dx,dy){
+  const o=proj(0,0,0,W,H),p=proj(v[0],v[1],v[2],W,H);
+  ctx.strokeStyle=col;ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(o[0],o[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();
+  const a=Math.atan2(p[1]-o[1],p[0]-o[0]),h=13;
+  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]-h*Math.cos(a-0.4),p[1]-h*Math.sin(a-0.4));ctx.lineTo(p[0]-h*Math.cos(a+0.4),p[1]-h*Math.sin(a+0.4));ctx.closePath();ctx.fill();
+  label(lab,p[0]+dx,p[1]+dy,col,'italic 600 20px "EB Garamond",Georgia,serif');
+}
+function label(s,x,y,col,font){ctx.font=font||'15px "EB Garamond",Georgia,serif';ctx.lineWidth=4;ctx.strokeStyle='#12151c';ctx.strokeText(s,x,y);ctx.fillStyle=col;ctx.fillText(s,x,y);}
+const ring=(t,r,n)=>Array.from({length:n+1},(_,i)=>{const a=i/n*2*Math.PI;return[t,r*Math.cos(a),r*Math.sin(a)];});
+
+function draw(){
+  const dpr=devicePixelRatio||1,W=fig.clientWidth,H=fig.clientHeight;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const [vx,vy,s]=vel(),phi=+ph.value*Math.PI/180,th=+dir.value*Math.PI/180;
+  // axes
+  seg([-R*1.1,0,0],[R*1.15,0,0],W,H,C.axis,1.2);seg([0,-R*1.1,0],[0,R*1.1,0],W,H,C.axis,1.2);seg([0,0,-R*1.1],[0,0,R*1.1],W,H,C.axis,1.2);
+  let q=proj(R*1.18,0,0,W,H);label('t',q[0]-4,q[1],C.teal,'italic 18px "EB Garamond",serif');
+  q=proj(0,R*1.16,0,W,H);label('x',q[0],q[1]+4,C.teal,'italic 18px "EB Garamond",serif');
+  q=proj(0,0,R*1.16,W,H);label('y',q[0],q[1]+4,C.teal,'italic 18px "EB Garamond",serif');
+  // past cone
+  for(let k=0;k<24;k++){const a=k/24*2*Math.PI;seg([0,0,0],[-R,R*Math.cos(a),R*Math.sin(a)],W,H,'rgba(244,162,97,0.22)',1);}
+  ctx.strokeStyle='rgba(244,162,97,0.5)';ctx.lineWidth=1.2;path(ring(-R,R,72),W,H);ctx.stroke();
+  // orthogonal plane: t = v·x over a disk of radius R
+  const disk=Array.from({length:97},(_,i)=>{const a=i/96*2*Math.PI,x=R*Math.cos(a),y=R*Math.sin(a);return[vx*x+vy*y,x,y];});
+  ctx.fillStyle='rgba(179,157,219,0.16)';path(disk,W,H,true);ctx.fill();
+  for(let c=-1.0;c<=1.001;c+=0.25){const h=Math.sqrt(R*R-c*c);
+    seg([vx*c-vy*h,c,-h],[vx*c+vy*h,c,h],W,H,'rgba(179,157,219,0.28)',1);
+    seg([vy*c-vx*h,-h,c],[vy*c+vx*h,h,c],W,H,'rgba(179,157,219,0.28)',1);}
+  ctx.strokeStyle=C.violet;ctx.lineWidth=1.8;path(disk,W,H,true);ctx.stroke();
+  // gap tick at direction of v: plane rim t = sR, cone rim t = R
+  const gx=R*Math.cos(th),gy=R*Math.sin(th);
+  seg([s*R,gx,gy],[R,gx,gy],W,H,C.rose,2.4);
+  // future cone
+  for(let k=0;k<24;k++){const a=k/24*2*Math.PI;seg([0,0,0],[R,R*Math.cos(a),R*Math.sin(a)],W,H,'rgba(126,184,201,0.3)',1);}
+  ctx.strokeStyle='rgba(126,184,201,0.75)';ctx.lineWidth=1.4;path(ring(R,R,72),W,H);ctx.stroke();
+  // N's ring trace on the cone at t = 1
+  ctx.strokeStyle='rgba(249,213,110,0.35)';ctx.lineWidth=1;ctx.setLineDash([3,4]);path(ring(1,1,72),W,H);ctx.stroke();ctx.setLineDash([]);
+  // vectors
+  const k=1.1;
+  arrow([k,k*vx,k*vy],W,H,C.green,'T',8,-6);
+  arrow([1,Math.cos(phi),Math.sin(phi)],W,H,C.gold,'N',8,-6);
+  // apex and labels
+  const o=proj(0,0,0,W,H);ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(o[0],o[1],4,0,7);ctx.fill();
+  q=proj(R,-R*0.72,R*0.72,W,H);label('future light cone',q[0]-60,q[1]-10,C.teal);
+  q=proj(-R,R*0.7,-R*0.7,W,H);label('past light cone',q[0]-40,q[1]+20,C.amber);
+  const pr=proj(vx*(-R*Math.cos(th+1.6))+vy*(-R*Math.sin(th+1.6)),-R*Math.cos(th+1.6),-R*Math.sin(th+1.6),W,H);
+  label('T·X = 0',pr[0]-28,pr[1]+22,C.violet,'600 16px "EB Garamond",serif');
+  const gp=proj((s*R+R)/2,gx,gy,W,H);label('gap',gp[0]+8,gp[1]+5,C.rose);
+}
+
+function chart(){
+  const W=ch.clientWidth,H=ch.clientHeight,[vx,vy,s]=vel(),phi=+ph.value;
+  const L=W<420?40:48,Rm=12,T=14,B=26,y0=-2.05,y1=0.45;
+  const X=a=>L+(W-L-Rm)*a/360,Y=v=>T+(H-T-B)*(y1-v)/(y1-y0);
+  const f=a=>-1+vx*Math.cos(a*Math.PI/180)+vy*Math.sin(a*Math.PI/180);
+  let d='';for(let a=0;a<=360;a+=3)d+=(a?'L':'M')+X(a).toFixed(1)+' '+Y(f(a)).toFixed(1);
+  const ticks=W<420?[-2,-1,0]:[-2,-1.5,-1,-0.5,0];
+  const xt=W<420?[0,180,360]:[0,90,180,270,360];
+  const am=(Math.atan2(vy,vx)*180/Math.PI+360)%360;
+  ch.innerHTML=
+    ticks.map(v=>`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?C.rose:C.grid}" stroke-width="${v===0?2:1}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" fill="${v===0?C.rose:C.muted}">${f2(v).replace('.00','')}</text>`).join('')+
+    xt.map(a=>`<text x="${X(a)}" y="${H-6}" text-anchor="middle" fill="${C.muted}">${a}°</text>`).join('')+
+    (s>0.005?`<line x1="${X(am)}" x2="${X(am)}" y1="${Y(0)}" y2="${Y(f(am))}" stroke="${C.rose}" stroke-dasharray="3 3"/>`:'')+
+    `<path d="${d}" fill="none" stroke="${C.gold}" stroke-width="2.4"/>`+
+    `<circle cx="${X(phi)}" cy="${Y(f(phi))}" r="6" fill="${C.gold}" stroke="#12151c" stroke-width="2"/>`;
+}
+
+function update(){
+  const [vx,vy,s]=vel(),phi=+ph.value*Math.PI/180,c=Math.cos(phi),n=Math.sin(phi);
+  $('spo').textContent=(+sp.value).toFixed(2);$('diro').textContent=dir.value+'°';$('pho').textContent=ph.value+'°';
+  $('dot').textContent='T·N = '+f2(-1+vx*c+vy*n);
+  $('sum').textContent=`= −(1)(1) + (${f2(vx)})(${f2(c)}) + (${f2(vy)})(${f2(n)})`;
+  $('gapv').textContent=f2(-(1-s));
+  draw();chart();
+}
+
+let last=0;
+function tick(ts){
+  if(st.playing){const dt=last?Math.min(ts-last,50):16;ph.value=((+ph.value+dt*0.045)%360).toFixed(0);update();}
+  last=ts;requestAnimationFrame(tick);
+}
+function setPlay(on){st.playing=on;$('play').setAttribute('aria-pressed',on);$('play').textContent=on?'Pause the sweep':'Sweep N round the cone';last=0;}
+function animateTo(target){
+  const from=+sp.value;if(reduce){sp.value=target;update();return;}
+  const t0=performance.now();cancelAnimationFrame(st.anim);
+  const step=t=>{const u=Math.min(1,(t-t0)/700),e=u<.5?2*u*u:1-((-2*u+2)**2)/2;sp.value=(from+(target-from)*e).toFixed(3);update();if(u<1)st.anim=requestAnimationFrame(step);};
+  st.anim=requestAnimationFrame(step);
+}
+
+[sp,dir].forEach(el=>el.addEventListener('input',update));
+ph.addEventListener('input',()=>{setPlay(false);update();});
+$('play').addEventListener('click',()=>setPlay(!st.playing));
+$('rest').addEventListener('click',()=>animateTo(0));
+$('edge').addEventListener('click',()=>animateTo(0.99));
+
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,st.az,st.el];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;st.az=drag[2]+(e.clientX-drag[0])*0.008;st.el=Math.max(-0.2,Math.min(1.2,drag[3]+(e.clientY-drag[1])*0.006));draw();});
+cv.addEventListener('pointerup',()=>{drag=null;});
+cv.addEventListener('pointercancel',()=>{drag=null;});
+
+const roFig=new ResizeObserver(draw);roFig.observe(fig);
+const roCh=new ResizeObserver(chart);roCh.observe(ch);
+setPlay(st.playing);update();
+document.fonts&&document.fonts.ready.then(update);
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
