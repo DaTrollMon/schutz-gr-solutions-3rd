@@ -93,6 +93,7 @@ Notebooks hold the solutions; anything reusable across problems goes in `src/sch
 | Example | |
 |---|---|
 | [Converting between three-velocity and four-velocity](Ch.2/examples/Three_and_four_velocity.ipynb) ([interactive visualization](Ch.2/examples/Three_and_four_velocity_visualization.md)) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/examples/Three_and_four_velocity.ipynb) |
+| [Velocity addition as a slide along the hyperbola](Ch.2/examples/Velocity_addition.ipynb), building on Problem 2.16 ([interactive visualization](Ch.2/examples/Velocity_addition_visualization.md)) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/examples/Velocity_addition.ipynb) |
 
 ## Chapter 3 notebooks — Tensor analysis in special relativity
 

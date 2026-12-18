@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity Addition on the Hyperbola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0f14;--panel:#12151c;--line:#232838;--ink:#e8e2d5;--soft:#c8bfaf;--muted:#a09880;--teal:#7eb8c9;--amber:#f4a261;--green:#a8d8a8;--gold:#f9d56e;--violet:#b39ddb}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--soft);max-width:72ch;margin:0;font-size:18px}
+.lede i{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button{font:16px "EB Garamond",Georgia,serif;color:var(--ink);background:#1a1e28;border:1px solid #333a4d;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:16px;color:var(--soft)}
+.key svg{width:26px;height:8px;margin-right:7px;vertical-align:middle}
+.pics{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:14px}
+.fig,.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.fig svg{display:block;width:100%;height:auto;max-height:560px}
+.cap{font-size:16px;color:var(--muted);margin:0}
+.cap b{color:var(--ink);font-weight:600}
+.card{margin-top:18px}
+.num{font:15px/1.9 "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.num .u{color:var(--green)}.num .v{color:var(--amber)}
+.note{color:var(--muted);margin:4px 0 0;min-height:1.6em}
+svg text{font:13px "JetBrains Mono",monospace;fill:var(--muted)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.ctls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;margin-top:14px}
+.ctl{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;align-items:center;gap:10px}
+.ctl label{color:var(--soft);font-size:16px}
+.ctl output{font:14px "JetBrains Mono",monospace;text-align:right}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--c,var(--teal))}
+input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+.num{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.num div{overflow-wrap:anywhere}
+@media(max-width:760px){#st text{font-size:21px}.ctls,.num{grid-template-columns:minmax(0,1fr)}.pics{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Velocity addition: sliding along the hyperbola</h1>
+  <p class="lede">A particle moves at <i>W</i> in frame <i>O</i>. Boost to a frame <i>Ō</i> moving at <i>v</i>. The four-velocity keeps its length, so its tip slides along one hyperbola, and the new speed is <i>W̄</i> = <i>Ū</i><sup>1</sup>/<i>Ū</i><sup>0</sup> = (<i>W</i> − <i>v</i>)/(1 − <i>Wv</i>). Units have <i>c</i> = 1.</p>
+  <div class="ctls">
+    <div class="ctl"><label for="iw">particle speed W</label><input id="iw" type="range" min="-0.8" max="0.8" step="0.01" value="0.6"><output id="ow" for="iw"></output></div>
+    <div class="ctl" style="--c:var(--violet)"><label for="iv">boost v</label><input id="iv" type="range" min="-0.8" max="0.8" step="0.01" value="-0.5"><output id="ov" for="iv"></output></div>
+  </div>
+  <div class="btns">
+    <button id="play" type="button" aria-pressed="false">Sweep the boost</button>
+    <button id="rest" type="button">Go to the rest frame (v = W)</button>
+    <button type="button" data-p="0.6,-0.8">0.6 and 0.8 combined</button>
+    <button type="button" data-p="0.8,0.6">Chasing the particle</button>
+    <button type="button" data-p="0.1,-0.1">Slow speeds</button>
+  </div>
+  <div class="key"><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#a8d8a8" stroke-width="3"/></svg>Ū, components in Ō</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#5f7f66" stroke-width="2"/></svg>U, components in O</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#f4a261" stroke-width="5"/></svg>new speed W̄</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#b39ddb" stroke-width="5"/></svg>slide = rapidity of the boost</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#f9d56e" stroke-width="1.5" stroke-dasharray="6 4"/></svg>speed of light</span></div>
+  <div class="pics">
+    <div class="fig"><p class="cap"><b>Four-velocity</b> · time component up, x component across</p><svg id="st" viewBox="0 0 600 322" role="img"></svg></div>
+    <div class="fig"><p class="cap"><b>New speed against the boost</b> · solid: Einstein, dotted: Galileo</p><svg id="sp" viewBox="0 0 400 322" role="img"></svg></div>
+  </div>
+  <div class="card"><div class="num" id="read"></div></div>
+</div></section>
+<script>
+const $=id=>document.getElementById(id);
+const G='#a8d8a8',GD='#5f7f66',A='#f4a261',T='#7eb8c9',L='#f9d56e',V='#b39ddb',VD='#57506f',AX='#4a5568',MU='#a09880';
+const P=(x,t)=>[300+x*60,296-t*60],Q=(v,w)=>[210+v*165,155-w*130];
+const ln=(a,b,c,w,d)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+const tx=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const poly=(p,c,w,d)=>`<polyline points="${p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+function arrow(a,b,c,w){
+  const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);
+  if(l<3)return `<circle cx="${a[0]}" cy="${a[1]}" r="${w}" fill="${c}"/>`;
+  const u=dx/l,k=dy/l,h=Math.min(w+8,l),r=h/2.2,e=[b[0]-u*h,b[1]-k*h];
+  return ln(a,e,c,w)+`<polygon points="${b} ${e[0]-k*r},${e[1]+u*r} ${e[0]+k*r},${e[1]-u*r}" fill="${c}"/>`;
+}
+const range=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+const f=(x,n=3)=>{const s=x.toFixed(n);return (+s===0?(0).toFixed(n):s).replace('-','−');};
+let W=.6,v=-.5;
+function draw(){
+  const al=Math.atanh(W),be=Math.atanh(v),ab=al-be,Wb=(W-v)/(1-W*v);
+  const U=[Math.cosh(al),Math.sinh(al)],B=[Math.cosh(ab),Math.sinh(ab)];
+  let h=ln(P(-4.75,0),P(4.75,0),AX,1.4)+ln(P(0,0),P(0,4.75),AX,1.4);
+  for(const k of [-4,-3,-2,-1,1,2,3,4]){const a=P(k,0);h+=ln(a,[a[0],a[1]+5],AX,1)+tx(a[0],a[1]+20,f(k,0));}
+  for(const k of [1,2,3,4]){const b=P(0,k);h+=ln([b[0]-4,b[1]],[b[0]+4,b[1]],AX,1);}
+  h+=ln(P(0,0),P(4.75,4.75),L,1.3,'6 4')+ln(P(0,0),P(-4.75,4.75),L,1.3,'6 4');
+  h+=poly(range(-2.24,2.24,160).map(a=>P(Math.sinh(a),Math.cosh(a))),VD,2);
+  if(Math.abs(be)>1e-6)h+=poly(range(al,ab,50).map(a=>P(Math.sinh(a),Math.cosh(a))),V,5);
+  h+=ln(P(0,B[0]),P(B[1],B[0]),G,1,'2 4')+ln(P(B[1],0),P(B[1],B[0]),G,1,'2 4');
+  h+=arrow(P(0,0),P(U[1],U[0]),GD,2)+arrow(P(0,0),P(B[1],B[0]),G,3)+arrow(P(0,1),P(Wb,1),A,5);
+  $('st').innerHTML='<title>U and its boosted components on the unit hyperbola</title>'+h;
+  let g=ln(Q(-1,0),Q(1,0),AX,1.2)+ln(Q(0,-1),Q(0,1),AX,1.2);
+  g+=ln(Q(-1,1),Q(1,1),L,1.3,'6 4')+ln(Q(-1,-1),Q(1,-1),L,1.3,'6 4');
+  for(const k of [-1,1]){const a=Q(k,0);g+=tx(a[0],a[1]+18,f(k,0))+tx(Q(-1,k)[0]-6,Q(-1,k)[1]+4,f(k,0),'end');}
+  g+=tx(Q(1,0)[0],Q(1,0)[1]-8,'v','end')+tx(Q(0,1)[0]+8,Q(0,1)[1]+18,'W̄','start');
+  const gal=range(-1,1,100).filter(x=>Math.abs(W-x)<=1.09).map(x=>Q(x,W-x));
+  g+=poly(gal,MU,1.5,'2 4')+poly(range(-1,1,120).map(x=>Q(x,(W-x)/(1-W*x))),T,2.5);
+  const m=Q(v,Wb);g+=ln(Q(v,0),m,A,1,'2 4')+`<circle cx="${m[0]}" cy="${m[1]}" r="6" fill="${A}"/>`;
+  $('sp').innerHTML='<title>New speed as a function of the boost</title>'+g;
+  $('ow').textContent=f(W,2);$('ov').textContent=f(v,2);$('iw').value=W;$('iv').value=v;
+  $('read').innerHTML=`<div>U = (${f(U[0])}, ${f(U[1])}) in O<br><span class="u">Ū = (${f(B[0])}, ${f(B[1])}) in Ō</span><br>Ū·Ū = ${f(B[1]**2-B[0]**2)}</div><div><span class="v">W̄ = ${f(Wb)}</span>&ensp; Galileo: ${f(W-v)}<br>rapidity: ${f(al)} − (${f(be)}) = ${f(ab)}<br>tanh(${f(ab)}) = ${f(Math.tanh(ab))}</div>`;
+}
+let raf=0,ph=0,last=0;
+function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent='Sweep the boost';$('play').setAttribute('aria-pressed','false');}
+function step(t){ph+=Math.min(t-last,50)/1600;last=t;v=Math.tanh(Math.atanh(.8)*Math.sin(ph));draw();raf=requestAnimationFrame(step);}
+$('play').onclick=()=>{if(raf)return stop();ph=Math.asin(Math.max(-1,Math.min(1,Math.atanh(v)/Math.atanh(.8))));last=performance.now();$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');raf=requestAnimationFrame(step);};
+$('iw').oninput=e=>{W=+e.target.value;draw();};
+$('iv').oninput=e=>{stop();v=+e.target.value;draw();};
+$('rest').onclick=()=>{stop();v=W;draw();};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{stop();[W,v]=b.dataset.p.split(',').map(Number);draw();});
+draw();
+</script>
+</body>
+</html>
