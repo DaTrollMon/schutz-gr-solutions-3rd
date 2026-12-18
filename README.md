@@ -94,6 +94,7 @@ Notebooks hold the solutions; anything reusable across problems goes in `src/sch
 |---|---|
 | [Converting between three-velocity and four-velocity](Ch.2/examples/Three_and_four_velocity.ipynb) ([interactive visualization](Ch.2/examples/Three_and_four_velocity_visualization.md)) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/examples/Three_and_four_velocity.ipynb) |
 | [Velocity addition as a slide along the hyperbola](Ch.2/examples/Velocity_addition.ipynb), building on Problem 2.16 ([interactive visualization](Ch.2/examples/Velocity_addition_visualization.md)) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/examples/Velocity_addition.ipynb) |
+| [Why each clock runs slow for the other](Ch.2/examples/Mutual_time_dilation_visualization.html) (interactive page, no notebook) | [Open it live](https://htmlpreview.github.io/?https://github.com/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/examples/Mutual_time_dilation_visualization.html) |
 
 ## Chapter 3 notebooks — Tensor analysis in special relativity
 
