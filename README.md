@@ -88,6 +88,12 @@ Notebooks hold the solutions; anything reusable across problems goes in `src/sch
 | [2.34](Ch.2/Problem_2.34.ipynb) | the dot product is bilinear | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/Problem_2.34.ipynb) |
 | [2.35](Ch.2/Problem_2.35.ipynb) | the boosted basis is orthonormal | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/Problem_2.35.ipynb) |
 
+### Chapter 2 examples
+
+| Example | |
+|---|---|
+| [Converting between three-velocity and four-velocity](Ch.2/examples/Three_and_four_velocity.ipynb) ([interactive visualization](Ch.2/examples/Three_and_four_velocity_visualization.md)) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/examples/Three_and_four_velocity.ipynb) |
+
 ## Chapter 3 notebooks — Tensor analysis in special relativity
 
 | Problem | Topic | |

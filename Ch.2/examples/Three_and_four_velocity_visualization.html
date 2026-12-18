@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-velocity and Four-velocity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0f14;--panel:#12151c;--line:#232838;--ink:#e8e2d5;--soft:#c8bfaf;--muted:#a09880;--teal:#7eb8c9;--amber:#f4a261;--green:#a8d8a8;--gold:#f9d56e;--violet:#b39ddb}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--soft);max-width:72ch;margin:0;font-size:18px}
+.lede i{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button{font:16px "EB Garamond",Georgia,serif;color:var(--ink);background:#1a1e28;border:1px solid #333a4d;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:16px;color:var(--soft)}
+.key svg{width:26px;height:8px;margin-right:7px;vertical-align:middle}
+.pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:14px}
+.fig,.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.fig svg{display:block;width:100%;height:auto;max-height:560px}
+.cap{font-size:16px;color:var(--muted);margin:0}
+.cap b{color:var(--ink);font-weight:600}
+.card{margin-top:18px}
+.num{font:15px/1.9 "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.num .u{color:var(--green)}.num .v{color:var(--amber)}
+.note{color:var(--muted);margin:4px 0 0;min-height:1.6em}
+svg text{font:13px "JetBrains Mono",monospace;fill:var(--muted)}
+@media(max-width:760px){.pics{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Three-velocity and four-velocity</h1>
+  <p class="lede">The four-velocity is <i>U</i> = γ(1, <b>v</b>), and the way back is <i>v<sup>i</sup></i> = <i>U<sup>i</sup></i>/<i>U</i><sup>0</sup>. Both conversions slide along one straight line, the world line. Units have <i>c</i> = 1.</p>
+  <div class="btns" id="btns" role="group" aria-label="Choose an example"></div>
+  <div class="key">
+    <span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#a8d8a8" stroke-width="3"/></svg>four-velocity U</span>
+    <span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#f4a261" stroke-width="5"/></svg>three-velocity v</span>
+    <span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#7eb8c9" stroke-width="1.5"/></svg>world line</span>
+    <span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#f9d56e" stroke-width="1.5" stroke-dasharray="6 4"/></svg>speed of light</span>
+    <span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#b39ddb" stroke-width="2" stroke-dasharray="2 4"/></svg>τ = 1 (U·U = −1)</span>
+  </div>
+  <div class="pics">
+    <div class="fig"><p class="cap"><b>Spacetime</b> · t against distance along the motion</p><svg id="st" viewBox="0 0 400 390" role="img"></svg></div>
+    <div class="fig"><p class="cap"><b>Space</b> · v and the spatial part of U</p><svg id="sp" viewBox="0 0 400 390" role="img"></svg></div>
+  </div>
+  <div class="card"><div class="num" id="read" aria-live="polite"></div><p class="note" id="note"></p></div>
+</div></section>
+<script>
+const q=Math.sqrt(10);
+const EX=[
+ {n:'1 · along x',v:[0.6,0,0]},
+ {n:'2 · two directions',v:[0.48,0.64,0]},
+ {n:'3 · U = (3, 2, 2, 0)',v:[2/3,2/3,0]},
+ {n:'4 · spatial U = (2, 1, 2)',v:[2/q,1/q,2/q],note:'The right panel shows only x and y. The z components are in the numbers above.'},
+ {n:'5 · at rest',v:[0,0,0],note:'With v = 0 the spatial part of U vanishes too, so both vectors on the right are a single point.'}];
+const $=id=>document.getElementById(id);
+const G='#a8d8a8',A='#f4a261',T='#7eb8c9',L='#f9d56e',V='#b39ddb',AX='#4a5568';
+const X0=46,Y0=346,S=97,R=144,M=3.45,N=2.32;
+const P=(x,y)=>[X0+x*S,Y0-y*S],Q=(x,y)=>[X0+x*R,Y0-y*R];
+const ln=(a,b,c,w,d)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+const tx=(x,y,s,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+function arrow(a,b,c,w){
+  const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);
+  if(l<1)return `<circle cx="${a[0]}" cy="${a[1]}" r="${w+2}" fill="${c}"/>`;
+  const u=dx/l,k=dy/l,h=w+9,r=w/2+4,e=[b[0]-u*h,b[1]-k*h];
+  return ln(a,e,c,w)+`<polygon points="${b[0]},${b[1]} ${e[0]-k*r},${e[1]+u*r} ${e[0]+k*r},${e[1]-u*r}" fill="${c}"/>`;
+}
+function axes(F,max,ticks,xl,yl){
+  let h=ln(F(0,0),F(max,0),AX,1.4)+ln(F(0,0),F(0,max),AX,1.4);
+  for(let k=1;k<=ticks;k++){const a=F(k,0),b=F(0,k);
+    h+=ln(a,[a[0],a[1]+5],AX,1)+tx(a[0],a[1]+19,k,'middle')+ln(b,[b[0]-5,b[1]],AX,1)+tx(b[0]-10,b[1]+4,k,'end');}
+  const e=F(max,0),t=F(0,max);
+  return h+tx(e[0],Y0+38,xl,'end')+tx(t[0]-10,t[1]+8,yl,'end');
+}
+const f=a=>String(+a.toFixed(3));
+function draw(i){
+  const v=EX[i].v,s=Math.hypot(...v),g=1/Math.sqrt(1-s*s),U=v.map(a=>a*g),us=g*s;
+  let p=[];for(let x=0;x<=3.28;x+=.04)p.push(P(x,Math.sqrt(1+x*x)).join(','));
+  $('st').innerHTML=`<title>Spacetime diagram for example ${EX[i].n}</title>`+axes(P,M,3,'distance','t')
+    +ln(P(0,0),P(M,M),L,1.5,'6 4')+`<polyline points="${p.join(' ')}" fill="none" stroke="${V}" stroke-width="2" stroke-dasharray="2 4"/>`
+    +ln(P(0,0),P(s*M,M),T,1.5)
+    +(us?ln(P(0,g),P(us,g),G,1,'2 4')+ln(P(us,0),P(us,g),G,1,'2 4'):'')
+    +arrow(P(0,0),P(us,g),G,3)+arrow(P(0,1),P(s,1),A,5);
+  const a=Q(1,0),b=Q(0,1);
+  $('sp').innerHTML=`<title>Spatial vectors for example ${EX[i].n}</title>`+axes(Q,N,2,'x','y')
+    +`<path d="M${a} A${R} ${R} 0 0 0 ${b}" fill="none" stroke="${L}" stroke-width="1.5" stroke-dasharray="6 4"/>`
+    +arrow(Q(0,0),Q(U[0],U[1]),G,3)+arrow(Q(0,0),Q(v[0],v[1]),A,5);
+  $('read').innerHTML=`<span class="v">v = (${v.map(f).join(', ')})</span>&ensp; |v| = ${f(s)}&ensp; γ = ${f(g)}<br><span class="u">U = (${[g,...U].map(f).join(', ')})</span>&ensp; U·U = ${(us*us-g*g).toFixed(3).replace('-','−')}`;
+  $('note').textContent=EX[i].note||'';
+  document.querySelectorAll('#btns button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+}
+EX.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=e.n;b.onclick=()=>draw(i);$('btns').appendChild(b);});
+draw(0);
+</script>
+</body>
+</html>
