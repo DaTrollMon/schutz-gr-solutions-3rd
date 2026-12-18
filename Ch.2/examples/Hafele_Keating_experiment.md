@@ -4,7 +4,7 @@ In October 1971, J. C. Hafele and R. E. Keating flew four cesium clocks around t
 
 ## The paper
 
-**J. C. Hafele, "Performance and Results of Portable Clocks in Aircraft"** — [free PDF](https://apps.dtic.mil/sti/tr/pdf/ADA489971.pdf) (Defense Technical Information Center, ADA489971). Presented at the 3rd Precise Time and Time Interval (PTTI) meeting, 16–18 November 1971.
+**J. C. Hafele, "Performance and Results of Portable Clocks in Aircraft"** — [PDF](Performance-and-Results-of-Portable-Clocks-in-Aircraft-1971.pdf) (28 pages). Also archived by the Defense Technical Information Center as [ADA489971](https://apps.dtic.mil/sti/tr/pdf/ADA489971.pdf). Presented at the 3rd Precise Time and Time Interval (PTTI) meeting, 16–18 November 1971.
 
 | Pages | What's there |
 |---|---|
@@ -30,7 +30,7 @@ For level flight along the equator at height $h$ and ground speed $v$ (positive 
 $$
 \frac{\Delta\tau}{\tau} \approx \frac{gh}{c^2} - \frac{2R\Omega v + v^2}{2c^2},
 $$
-where $R$ and $\Omega$ are the Earth's radius and rotation rate, and $g$ is the surface gravity. This is the standard form, derived below, not a transcription of the paper's equations.
+where $R$ and $\Omega$ are the Earth's radius and rotation rate, and $g$ is the surface gravity. This is the paper's Equation 1 (p. 268). Equation 2 (p. 271) integrates it along the real flight path, with factors for latitude and heading.
 
 **The speed term is $d\tau = dt/\gamma$.** Use a frame that doesn't rotate with the Earth. The ground clock moves at $R\Omega \approx 465$ m/s and the airborne clock at $R\Omega + v$. For small speeds $1/\gamma \approx 1 - u^2/2c^2$, so the fractional difference in their rates is
 $$

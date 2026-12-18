@@ -95,7 +95,7 @@ Notebooks hold the solutions; anything reusable across problems goes in `src/sch
 | [Converting between three-velocity and four-velocity](Ch.2/examples/Three_and_four_velocity.ipynb) ([interactive visualization](Ch.2/examples/Three_and_four_velocity_visualization.md)) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/examples/Three_and_four_velocity.ipynb) |
 | [Velocity addition as a slide along the hyperbola](Ch.2/examples/Velocity_addition.ipynb), building on Problem 2.16 ([interactive visualization](Ch.2/examples/Velocity_addition_visualization.md)) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/examples/Velocity_addition.ipynb) |
 | [Why each clock runs slow for the other](Ch.2/examples/Mutual_time_dilation_visualization.html) (interactive page, no notebook) | [Open it live](https://htmlpreview.github.io/?https://github.com/DaTrollMon/schutz-gr-solutions-3rd/blob/main/Ch.2/examples/Mutual_time_dilation_visualization.html) |
-| [Time dilation measured: the 1971 Hafele–Keating experiment](Ch.2/examples/Hafele_Keating_experiment.md) (reading note) | [Paper (PDF)](https://apps.dtic.mil/sti/tr/pdf/ADA489971.pdf) |
+| [Time dilation measured: the 1971 Hafele–Keating experiment](Ch.2/examples/Hafele_Keating_experiment.md) (reading note) | [Paper (PDF)](Ch.2/examples/Performance-and-Results-of-Portable-Clocks-in-Aircraft-1971.pdf) |
 
 ## Chapter 3 notebooks — Tensor analysis in special relativity
 
